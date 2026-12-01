@@ -128,7 +128,11 @@
     "doi:10.7546/pecr.79.23.03|10.30591/jpit.v10i1.8211": "2026-11-21",
     "doi:10.1007/978-3-030-65722-2_24|10.7546/pecr.84.26.02": "2026-11-21",
     "doi:10.1007/978-3-030-65722-2_24|10.34190/eccws.24.1.3770": "2026-11-21",
-    "doi:10.1109/bdkcse48644.2019.9010596|10.70393/616a736d.323732": "2026-11-21"
+    "doi:10.1109/bdkcse48644.2019.9010596|10.70393/616a736d.323732": "2026-11-21",
+    "doi:10.1007/978-3-031-97985-9_78|optimizingsocialresourceallocationthroughfuzzysugenoinferenc": "2026-12-01",
+    "doi:10.7546/pecr.79.23.03|cybersecurityinremoteoperationsmanagingcyberriskstounmannedm": "2026-12-01",
+    "doi:10.1007/978-3-030-96308-8|10.1007/978-3-031-67351-1_21": "2026-12-01",
+    "doi:10.1007/978-3-030-96308-8|10.1117/12.3117280": "2026-12-01"
   },
   "runs": [
     {
@@ -511,9 +515,44 @@
       },
       "requests": 451,
       "seconds": 685
+    },
+    {
+      "date": "2026-12-01T22:58:22.453Z",
+      "trigger": "месечно",
+      "found": 81,
+      "new": 4,
+      "ready": 69,
+      "form": 7,
+      "doubt": 5,
+      "newWorks": 18,
+      "suggested": {
+        "13": 5,
+        "14": 17,
+        "12s": 38,
+        "12w": 8
+      },
+      "lists": [
+        "scopus",
+        "wos",
+        "current contents connect"
+      ],
+      "journalWatch": {
+        "members": 12,
+        "works": 102,
+        "refs": 10,
+        "pdf": 73,
+        "html": 7,
+        "noText": 12,
+        "withNames": 3,
+        "hits": 0,
+        "unfinished": [],
+        "seconds": 325
+      },
+      "requests": 465,
+      "seconds": 792
     }
   ],
-  "lastRun": "2026-11-21T18:09:17.198Z",
+  "lastRun": "2026-12-01T22:58:22.453Z",
   "rejected": {
     "doi:10.3390/info15060315|10.3390/info15100613": {
       "by": "nedachehlarova",
