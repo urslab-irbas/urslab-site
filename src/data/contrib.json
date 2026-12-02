@@ -631,5 +631,24 @@
       "ISSN 1310-8255 — НАЦИД НРС, ID 767: „COMPLEX Control Systems“",
       "НАЦИД НРС, ID 767: „COMPLEX Control Systems“"
     ]
+  },
+  {
+    "year": 2026,
+    "cat": "soft",
+    "authors": "Madzharov, A.",
+    "title": "L39-aero-model: flight-dynamics model of the L-39 aircraft with polynomial approximation of the aerodynamic characteristics",
+    "status": "published",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "abstract": "Six-degree-of-freedom flight-dynamics model of the L-39 aircraft with polynomial approximation of the aerodynamic characteristics. Reproduces Tables 2–4 and Figs. 4–6 of the article submitted to Aerospace Research in Bulgaria. Python 3 (NumPy, SciPy, Matplotlib).\n\nSix-degree-of-freedom flight-dynamics model of the L-39 jet trainer with polynomial approximation of the aerodynamic characteristics, an engine model and navigation equations for orthodromic flight on the WGS-84 ellipsoid, with the diurnal rotation of the Earth taken into account.\n\nThe model extends the simplified model of aircraft motion, in which the aircraft is treated as an orthogonal basis, to a full flight-dynamics model. The nonlinear aerodynamic characteristics, traditionally stored as tables in the memory of the onboard controller, are replaced by compact polynomials in the Mach number and in the lift coefficient. They need little memory, are evaluated with a fixed number of operations (Horner's method) and have continuous derivatives of all orders.\n\n If you use this code, its results or the polynomial aerodynamic model in your work, please cite:\n\nMadzharov, A. (2026). A six-degree-of-freedom flight-dynamics model of the L-39 aircraft with polynomial approximation of the aerodynamic characteristics. Aerospace Research in Bulgaria, XX (submitted).",
+    "doi": "10.5281/zenodo.24497159",
+    "tags": [
+      "avionics",
+      "software"
+    ],
+    "by": "urslab-irbas",
+    "ghIssue": 285,
+    "verified": [
+      "DOI 10.5281/zenodo.24497159 — DataCite: „L39-aero-model: flight-dynamics model of the L-39 aircraft with polynomial approximation of the aerodynamic characteristics“"
+    ]
   }
 ]
