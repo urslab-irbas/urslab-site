@@ -132,7 +132,8 @@
     "doi:10.1007/978-3-031-97985-9_78|optimizingsocialresourceallocationthroughfuzzysugenoinferenc": "2026-12-01",
     "doi:10.7546/pecr.79.23.03|cybersecurityinremoteoperationsmanagingcyberriskstounmannedm": "2026-12-01",
     "doi:10.1007/978-3-030-96308-8|10.1007/978-3-031-67351-1_21": "2026-12-01",
-    "doi:10.1007/978-3-030-96308-8|10.1117/12.3117280": "2026-12-01"
+    "doi:10.1007/978-3-030-96308-8|10.1117/12.3117280": "2026-12-01",
+    "doi:10.3389/frobt.2024.1414853|10.1007/978-981-96-9709-0_11": "2026-12-10"
   },
   "runs": [
     {
@@ -550,9 +551,44 @@
       },
       "requests": 465,
       "seconds": 792
+    },
+    {
+      "date": "2026-12-10T21:08:55.936Z",
+      "trigger": "ръчно, @urslab-irbas",
+      "found": 8,
+      "new": 1,
+      "ready": 6,
+      "form": 1,
+      "doubt": 1,
+      "newWorks": 0,
+      "suggested": {
+        "13": 0,
+        "14": 2,
+        "12s": 4,
+        "12w": 0
+      },
+      "lists": [
+        "scopus",
+        "wos",
+        "current contents connect"
+      ],
+      "journalWatch": {
+        "members": 12,
+        "works": 84,
+        "refs": 10,
+        "pdf": 36,
+        "html": 22,
+        "noText": 16,
+        "withNames": 5,
+        "hits": 0,
+        "unfinished": [],
+        "seconds": 222
+      },
+      "requests": 193,
+      "seconds": 945
     }
   ],
-  "lastRun": "2026-12-01T22:58:22.453Z",
+  "lastRun": "2026-12-10T21:08:55.936Z",
   "rejected": {
     "doi:10.3390/info15060315|10.3390/info15100613": {
       "by": "nedachehlarova",
