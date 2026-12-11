@@ -7,6 +7,8 @@
 //      трудове без DOI — намират се в OpenAlex по заглавие + фамилия на автора;
 //      наблюдение на списанията на БАН (journal-watch.mjs): литературата или пълният текст (PDF/HTML) на новите статии,
 //      защото повечето списания на БАН не изпращат литературата си в Crossref;
+//      литературата на публикациите на колектива от последните години (Crossref) — цитирания между трудове на колектива,
+//      които базите не свързват (литература без DOI, под печат и др.);
 //   2) трудове на членовете с ORCID, които още НЕ са в Системата (OpenAlex по ORCID) — и техните цитирания.
 // Правила (облекчават потвърждаването):
 //   - вече въведените цитирания и самоцитиранията (за всеки член поотделно) се пропускат;
@@ -160,6 +162,45 @@ function consider(w, c) {
   const confirmer = eligible.find((m) => team.find((t) => t.id === m)?.github) ?? eligible[0];
   candidates.push({ work: w, cand: c, eligible, confirmer, key, isNew: !state.seen[key] });
 }
+// ---------------- 1а) Литературата на публикациите на колектива (вътрешни цитирания) ----------------
+// Публикациите на сайта с DOI от последните INTERNAL_YEARS години: литературата им в Crossref се сравнява
+// с всички трудове в Системата (DOI или заглавие до фамилията на някой от авторите на цитирания труд).
+// Така се намират цитирания между трудове на колектива, които OpenAlex / COCI / Semantic Scholar не свързват
+// (литература без DOI, под печат, на кирилица и др.). Самоцитиранията отпадат в consider() — за всеки член поотделно.
+// Пуска се преди основното търсене, защото е кратко и не бива да спре от ограничението за време.
+const INTERNAL_YEARS = Number(process.env.INTERNAL_YEARS || 2);
+stats.internal = { pubs: 0, withRefs: 0, hits: 0 };
+{
+  const minYear = new Date().getFullYear() - INTERNAL_YEARS + 1;
+  const seenDoi = new Set();
+  for (const p of sitePubs) {
+    const doi = cleanDoi(p.doi ?? '').toLowerCase();
+    if (!doi || seenDoi.has(doi) || !(Number(p.year) >= minYear)) continue;
+    seenDoi.add(doi);
+    if (timeUp()) break;
+    stats.internal.pubs++;
+    let m = null;
+    try { stats.requests++; m = await crossrefWork(doi); } catch { stats.failed++; continue; }
+    await sleep(150);
+    const refs = m?.reference ?? [];
+    if (!refs.length) continue;
+    stats.internal.withRefs++;
+    const fr = fromCrossref(m);
+    const c = {
+      doi, title: fr.title ?? p.title, year: fr.year ?? Number(p.year), authors: fr.authors || p.authors,
+      alist: people((m.author ?? []).filter((a) => a.family).map((a) => `${a.given ?? ''} ${a.family}`)),
+      venue: fr.venue ?? '', url: `https://doi.org/${doi}`, issns: m.ISSN ?? [], source: 'литература на публикация на колектива (Crossref)',
+    };
+    for (const w of works.values()) {
+      if (w.key === `doi:${doi}`) continue;
+      if (!findInRefs(refs, w, w.owners[0])) continue;
+      const before = candidates.length;
+      consider(w, c);
+      if (candidates.length > before) stats.internal.hits++;
+    }
+  }
+}
+
 for (const w of works.values()) {
   if (timeUp()) break;
   stats.works++;
@@ -389,7 +430,7 @@ for (const x of shown) state.seen[x.key] ??= today;
 for (const [k, d] of Object.entries(state.seen)) if ((now - Date.parse(d)) / 864e5 > KEEP_DAYS * 2) delete state.seen[k];
 for (const [k, v] of Object.entries(state.confirmed)) if ((now - Date.parse(v.date)) / 864e5 > 31) delete state.confirmed[k];
 state.lastRun = now.toISOString();
-state.runs = [...(state.runs ?? []), { date: now.toISOString(), trigger: process.env.TRIGGER ?? '', found: shown.length, new: fresh.length, ready: ready.length, form: form.length, doubt: doubt.length, newWorks: newWorks.length, suggested: Object.fromEntries(['12s', '12w', '13', '14'].map((o) => [o, ready.filter((x) => x.idx?.suggest === o).length])), lists: [...lists.dbs.keys()], journalWatch: jwStats, requests: stats.requests, seconds: Math.round((Date.now() - t0) / 1000) }].slice(-24);
+state.runs = [...(state.runs ?? []), { date: now.toISOString(), trigger: process.env.TRIGGER ?? '', found: shown.length, new: fresh.length, ready: ready.length, form: form.length, doubt: doubt.length, newWorks: newWorks.length, internal: stats.internal, suggested: Object.fromEntries(['12s', '12w', '13', '14'].map((o) => [o, ready.filter((x) => x.idx?.suggest === o).length])), lists: [...lists.dbs.keys()], journalWatch: jwStats, requests: stats.requests, seconds: Math.round((Date.now() - t0) / 1000) }].slice(-24);
 mkdirSync(STATE.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
 writeFileSync('scan-report.md', parts.join('\n\n---\n\n'));
