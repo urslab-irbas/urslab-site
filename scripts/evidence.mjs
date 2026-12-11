@@ -86,13 +86,25 @@ function joinSplitNames(T, names) {
  * Приема се при: DOI или ISBN на труда в текста, или ≥ 70 % от значимите думи на заглавието
  * в прозорец от 80 думи около фамилията на автора (на латиница или кирилица).
  */
+/**
+ * Фамилиите, до които се търси заглавието: на члена и на всички автори на цитирания труд (от сайта).
+ * В литературата често е само първият автор („S. Hristozov et al.“ или структуриран запис в Crossref
+ * само с фамилията на първия автор) — цитирането е на същия труд и трябва да се намери.
+ */
+function citedNames(cited, member) {
+  const names = new Set((TEAM.find((m) => m.id === member)?.names ?? []).map((n) => latin(n).replace(/[^a-z]/g, '')));
+  for (const w of toks(String(cited?.authors || ''))) if (w.length > 2 && !['and', 'eds', 'others'].includes(w)) names.add(w);
+  names.delete('');
+  return names;
+}
+
 export function findCited(text, cited, member) {
   const raw = String(text || '');
   if (!raw.trim()) return null;
   const key = String(cited.key || '');
   if (key.startsWith('doi:') && raw.toLowerCase().includes(key.slice(4))) return { how: `DOI ${key.slice(4)} на цитирания труд`, snippet: '' };
   if (key.startsWith('isbn:') && digits(raw).includes(key.slice(5))) return { how: `ISBN на цитирания труд`, snippet: '' };
-  const names = new Set((TEAM.find((m) => m.id === member)?.names ?? []).map((n) => latin(n).replace(/[^a-z]/g, '')));
+  const names = citedNames(cited, member);
   const T = joinSplitNames(toks(raw), names);
   let best = 0, at = -1;
   // заглавието на езика на труда и преводът му (tr на сайта) — цитиращите често дават превода
@@ -122,7 +134,7 @@ export function findInRefs(refs, cited, member) {
     if (f) return { found: true, n: refs.length, pos: i + 1, how: f.how };
     // в литературата обикновено е само фамилията на първия автор + заглавието: по-мек праг за един запис
     const X = new Set(toks(t));
-    const names = (TEAM.find((m) => m.id === member)?.names ?? []).map((n) => latin(n).replace(/[^a-z]/g, ''));
+    const names = [...citedNames(cited, member)];
     for (const W of [sig(cited.title), sig(cited.tr)].filter((x) => x.length))
       if (names.some((n) => X.has(n)) && W.filter((w) => X.has(w)).length / W.length >= 0.6) return { found: true, n: refs.length, pos: i + 1, how: 'заглавие и фамилия в литературата' };
   }
