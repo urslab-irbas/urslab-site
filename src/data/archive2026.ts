@@ -3,6 +3,19 @@
 import type { ArchivePub } from './archive2022';
 
 export const archive2026: ArchivePub[] = [
+  // AMiTaNS 2026 — излязоха от печат на 11.12.2026 (след отчета на БАН); SJR — SCImago 2025 (series.ts), без квартил
+  {
+    year: 2026, cat: 'sjr', sjr: 0.18, share: 100, team: ['madzharov'], tags: ['navigation', 'geodesy', 'avionics'],
+    authors: 'Madzharov, A.',
+    title: "Application of Kummer's Equation for Flight Between Two Geodesic Orthodromes in a Coordinated Turn",
+    venue: 'Journal of Physics: Conference Series 3370, 012020, IOP Publishing (AMiTaNS 2026)', issn: '1742-6588', doi: '10.1088/1742-6596/3370/1/012020',
+  },
+  {
+    year: 2026, cat: 'sjr', sjr: 0.18, share: 100, team: ['madzharov'], tags: ['gravity', 'navigation'],
+    authors: 'Madzharov, A.',
+    title: 'Precise Calculations of Gravity Anomalies from the Geometric Height for Autonomous Air Navigation',
+    venue: 'Journal of Physics: Conference Series 3370, 012019, IOP Publishing (AMiTaNS 2026)', issn: '1742-6588', doi: '10.1088/1742-6596/3370/1/012019',
+  },
   {
     year: 2026, cat: 'q3', sjr: 0.254, share: 100, team: ['madzharov', 'hristozov', 'gaidarski'], tags: ['navigation', 'ins'],
     authors: 'Madzharov, A., Hristozov, S., Gaidarski, I.',
