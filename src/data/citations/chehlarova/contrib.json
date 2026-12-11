@@ -740,5 +740,36 @@
       "Научно рецензиране — потвърдено от потребителя",
       "Индексиране по списъците: списание ISSN 2738-7356, не е в Scopus и WoS"
     ]
+  },
+  {
+    "member": "chehlarova",
+    "cited": "doi:10.1007/978-3-031-83520-9_32",
+    "ind": "14",
+    "year": 2025,
+    "authors": "Chehlarova, T.",
+    "title": "Research with a Wiper of Circle Glass",
+    "peer": true,
+    "src": "doi",
+    "idType": "eissn",
+    "issn": "2683-1333",
+    "venue": "Innovative STEM Education",
+    "volume": "7",
+    "issue": "1",
+    "pages": "22-28",
+    "publisher": "Institute of Mathematics and Informatics Bulgarian Academy of Sciences",
+    "doi": "10.55630/stem.2025.0702",
+    "evidence": "DOI в световна база (Crossref); списъкът с литература не е публикуван в Crossref",
+    "text": "Chehlarova, T. Research with a Wiper of Circle Glass. Innovative STEM Education, 7(1), pp. 22–28, Institute of Mathematics and Informatics Bulgarian Academy of Sciences, 2025 eISSN 2683-1333",
+    "by": "urslab-irbas",
+    "ghIssue": 297,
+    "evidenceUrl": "https://doi.org/10.55630/stem.2025.0702",
+    "verified": [
+      "Доказателство — DOI в световна база (Crossref); списъкът с литература не е публикуван в Crossref",
+      "DOI 10.55630/stem.2025.0702 — Crossref: „Research with a Wiper of Circle Glass“",
+      "eISSN 2683-1333 — НАЦИД НРС, ID 3957: „Иновативно STEM образование: [сборник]“ (съвпада с ISSN/ISBN по DOI)",
+      "НАЦИД НРС, ID 3957: „Иновативно STEM образование: [сборник]“",
+      "Научно рецензиране — потвърдено от потребителя",
+      "Индексиране по списъците: списание ISSN 2683-1333, не е в Scopus и WoS"
+    ]
   }
 ]

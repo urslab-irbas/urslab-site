@@ -165,5 +165,34 @@
       "Научно рецензиране — потвърдено от потребителя",
       "Индексиране по списъците: сборник / книга (ISSN 2367-7635), не е в Scopus и WoS"
     ]
+  },
+  {
+    "member": "madzharov",
+    "cited": "doi:10.17770/etr2024vol4.8238",
+    "ind": "14",
+    "year": 2026,
+    "authors": "Yoshinov, R., Chehlarova, N., & Dishkova, G.",
+    "title": "Assessment of Teachers’ Preparedness in Cybersecurity",
+    "peer": true,
+    "src": "doi",
+    "idType": "issn",
+    "issn": "2738-7356",
+    "venue": "Problems of Engineering Cybernetics and Robotics",
+    "volume": "84",
+    "publisher": "Prof. Marin Drinov Publishing House of BAS (Bulgarian Academy of Sciences)",
+    "doi": "10.7546/pecr.84.26.02",
+    "evidence": "DOI в световна база (Crossref); списъкът с литература не е публикуван в Crossref",
+    "text": "Yoshinov, R., Chehlarova, N., & Dishkova, G. Assessment of Teachers’ Preparedness in Cybersecurity. Problems of Engineering Cybernetics and Robotics, 84, Prof. Marin Drinov Publishing House of BAS (Bulgarian Academy of Sciences), 2026 ISSN 2738-7356",
+    "by": "urslab-irbas",
+    "ghIssue": 292,
+    "evidenceUrl": "https://doi.org/10.7546/pecr.84.26.02",
+    "verified": [
+      "Доказателство — DOI в световна база (Crossref); списъкът с литература не е публикуван в Crossref",
+      "DOI 10.7546/pecr.84.26.02 — Crossref: „Assessment of Teachers’ Preparedness in Cybersecurity“",
+      "ISSN 2738-7356 — НАЦИД НРС, ID 4189: „PROBLEMS of Engineering Cybernetics and Robotics“ (съвпада с ISSN/ISBN по DOI)",
+      "НАЦИД НРС, ID 4189: „PROBLEMS of Engineering Cybernetics and Robotics“",
+      "Научно рецензиране — потвърдено от потребителя",
+      "Индексиране по списъците: списание ISSN 2738-7356 / 2738-7364, не е в Scopus и WoS"
+    ]
   }
 ]
