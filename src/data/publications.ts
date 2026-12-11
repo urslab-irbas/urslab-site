@@ -74,30 +74,6 @@ export const publications: Publication[] = [
       'Source code of the URSlab website, including the interactive browser model of a clothoid coordinated turn between two adjacent orthodromes, with comparison to a constant-radius arc and the curvature profile along the route.',
   },
   {
-    year: 2026,
-    title: "Application of Kummer's Equation for Flight Between Two Geodesic Orthodromes in a Coordinated Turn",
-    authors: ['A. Madzharov'],
-    venue: 'AMiTaNS 2026 — IOP Publishing, Journal of Physics: Conference Series',
-    url: 'http://2026.eac4amitans.eu/',
-    status: 'submitted',
-    tags: ['navigation', 'geodesy', 'avionics'],
-    funding: NSPDS,
-    abstract:
-      'A coordinated turn between two adjacent orthodromes is described by a clothoid on the WGS 84 ellipsoid. The heading equations reduce to a special case of Kummer\'s confluent hypergeometric equation, giving a closed-form heading law that lets the FMS compute turn duration and roll rate in advance.',
-  },
-  {
-    year: 2026,
-    title: 'Precise Calculations of Gravity Anomalies from the Geometric Height for Autonomous Air Navigation',
-    authors: ['A. Madzharov'],
-    venue: 'AMiTaNS 2026 — IOP Publishing, Journal of Physics: Conference Series',
-    url: 'http://2026.eac4amitans.eu/',
-    status: 'submitted',
-    tags: ['gravity', 'navigation'],
-    funding: NSPDS,
-    abstract:
-      'An analytical gravity model on WGS84 constants with an exact geometric relation for the vertical line. It matches WGS84/Somigliana within ±1.5 mGal at sea level and removes a latitude-dependent bias of up to 260 mGal at altitudes up to 10 km.',
-  },
-  {
     year: 2026, // излиза на 17.10.2026 (изменен договор със Springer)
     title: 'A Highly Accurate Calculation of the Difference Between Geocentric and Geodetic Latitude in Flight',
     authors: ['A. Madzharov', 'S. Hristozov'],
