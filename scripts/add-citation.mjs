@@ -68,7 +68,7 @@ const done = () => {
 const team = readdirSync('src/data/team')
   .filter((f) => f.endsWith('.ts') && !['index.ts', 'types.ts'].includes(f))
   .map((f) => { const s = readFileSync(`src/data/team/${f}`, 'utf8'); return { id: s.match(/id:\s*'([^']+)'/)?.[1], github: s.match(/github:\s*'([^']+)'/)?.[1]?.toLowerCase() }; })
-  .filter((m) => m.id && m.github);
+  .filter((m) => m.id); // и потребители без GitHub акаунт — за тях цитиране потвърждава ръководителят или съавтор с акаунт
 
 // --- Данните от заявката
 const block = body.match(/```json\s*([\s\S]*?)```/);
@@ -88,7 +88,7 @@ const owners = Object.keys(citables).filter((m) => (citables[m] ?? []).some((w) 
 
 // --- Право на достъп: акаунтът на някой от съавторите от колектива (чийто е трудът) или ръководителят
 const member = team.find((m) => m.id === data.member);
-const authorIds = team.filter((m) => m.github === author).map((m) => m.id);
+const authorIds = team.filter((m) => m.github && m.github === author).map((m) => m.id);
 result.authorized = !!member && owners.includes(data.member) && (author === ADMIN || authorIds.some((id) => owners.includes(id)));
 if (!result.authorized) {
   result.errors.push(member
