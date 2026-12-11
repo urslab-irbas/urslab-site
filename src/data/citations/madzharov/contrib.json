@@ -194,5 +194,34 @@
       "Научно рецензиране — потвърдено от потребителя",
       "Индексиране по списъците: списание ISSN 2738-7356 / 2738-7364, не е в Scopus и WoS"
     ]
+  },
+  {
+    "member": "madzharov",
+    "cited": "doi:10.14339/sto-mp-ist-209-9495-pdf",
+    "ind": "12",
+    "year": 2026,
+    "authors": "Schrader, P. T., Blasch, E., & Guo, H.",
+    "title": "A Topology-Informed Deep Architecture for Efficient Multi-Modal Learning of Integrated Aerospace Traffic Management",
+    "index": "scopus",
+    "src": "doi",
+    "idType": "eissn",
+    "issn": "2155-7209",
+    "venue": "2026 AIAA DATC/IEEE 45th Digital Avionics Systems Conference (DASC)",
+    "pages": "1-10",
+    "publisher": "IEEE",
+    "where": "[16]",
+    "doi": "10.1109/DASC70579.2026.11787964",
+    "evidence": "Crossref: в литературата на цитиращия труд, позиция 16 от 52 (заглавието на цитирания труд до фамилията на автора (100 % от думите))",
+    "text": "Schrader, P. T., Blasch, E., & Guo, H. A Topology-Informed Deep Architecture for Efficient Multi-Modal Learning of Integrated Aerospace Traffic Management. 2026 AIAA DATC/IEEE 45th Digital Avionics Systems Conference (DASC), pp. 1–10, IEEE, 2026 eISSN 2155-7209",
+    "by": "urslab-irbas",
+    "ghIssue": 299,
+    "evidenceUrl": "https://doi.org/10.1109/DASC70579.2026.11787964",
+    "verified": [
+      "Доказателство — Crossref: в литературата на цитиращия труд, позиция 16 от 52 (заглавието на цитирания труд до фамилията на автора (100 % от думите))",
+      "DOI 10.1109/DASC70579.2026.11787964 — Crossref: „A Topology-Informed Deep Architecture for Efficient Multi-Modal Learning of Integrated Aerospace Traffic Management“",
+      "eISSN 2155-7209 — ISSN Portal (Confirmed record): „IEEE/AIAA ... Digital Avionics Systems Conference (Online)“",
+      "Индексиране по списъците: сборник / книга (ISSN 2155-7209), в Scopus е за 1992, 1995–2025, но не и за 2026 и WoS",
+      "⚠️ По списъците показателят е Д-13, а е избран Д-12 — проверете (поправка: „Върни“ и нова заявка)"
+    ]
   }
 ]
