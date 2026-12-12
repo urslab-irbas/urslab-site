@@ -75,9 +75,10 @@ export const books: BookPage[] = [
     refs: 67,
     refPages: '414–417',
     isbn: '954-713-046-3',
-    udk: '629.7.05(075.8)',
+    udk: '629.7.052/051.07:531.383',
+    udkSource: { bg: 'по книгата', en: 'as printed in the book' },
     cobissId: '1036253924',
-    cobissUrl: 'https://plus-legacy.cobiss.net/cobiss/bg/bg/bib/1036253924',
+    cobissUrl: 'https://plus.cobiss.net/cobiss/bg/bg/data/cobib/1036253924',
     reviewers: [
       { bg: 'доц. инж. Димчо Георгиев Ванчев, д-р', en: 'Assoc. Prof. Eng. Dimcho Georgiev Vanchev, PhD' },
       { bg: 'доц. инж. Владимир Светославов Савов, д-р', en: 'Assoc. Prof. Eng. Vladimir Svetoslavov Savov, PhD' },
@@ -132,7 +133,7 @@ export const books: BookPage[] = [
     edition: { bg: 'първо', en: 'first' },
     copies: 150,
     format: '60×90/16',
-    pages: 191,
+    pages: 190,
     isbn: '954-713-042-0',
     udk: '629.7.052/054.08:629.783',
     udkSource: { bg: 'по книгата', en: 'as printed in the book' },
@@ -144,8 +145,8 @@ export const books: BookPage[] = [
       { bg: 'доц. инж. Венцислав Илиев Иванов, д-р', en: 'Assoc. Prof. Eng. Ventsislav Iliev Ivanov, PhD' },
     ],
     summary: {
-      bg: 'Монография. А. Н. Маджаров, П. Ц. Тодоров. Изд. на МО, ВВВУ „Георги Бенковски“, Д. Митрополия, 2000, 191 с., ISBN 954-713-042-0.',
-      en: 'Monograph. A. N. Madzharov, P. Ts. Todorov. Ministry of Defence, “Georgi Benkovski” Higher Air Force School, Dolna Mitropolia, 2000, 191 pp., ISBN 954-713-042-0.',
+      bg: 'Монография. А. Н. Маджаров, П. Ц. Тодоров. Изд. на МО, ВВВУ „Георги Бенковски“, Д. Митрополия, 2000, 190 с., ISBN 954-713-042-0.',
+      en: 'Monograph. A. N. Madzharov, P. Ts. Todorov. Ministry of Defence, “Georgi Benkovski” Higher Air Force School, Dolna Mitropolia, 2000, 190 pp., ISBN 954-713-042-0.',
     },
     abstract: {
       bg: 'Разгледани са структурата и сигналите на двете глобални радионавигационни системи NAVSTAR и ГЛОНАСС. В уводната първа глава е направен преглед и класификация на типовете приемници и са дадени препоръки за избор според предназначението, цената и качеството. Двете следващи глави на книгата са построени по идентична схема. Това позволява читателят да сравнява и прави аналогия между двете навигационни системи. Изяснен е проблемът при съвместното им използване за получаване на единно време. Книгата е предназначена за първоначално запознаване с принципите и използването на глобалната радионавигация.',

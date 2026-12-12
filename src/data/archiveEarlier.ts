@@ -118,7 +118,7 @@ export const archiveEarlier: ArchivePub[] = [
     authorsEn: 'Madzharov, A., & Todorov, P.',
     title: 'Структура и приложение на глобалните навигационни системи NAVSTAR и ГЛОНАСС',
     tr: 'Structure and Applications for Global Navigation Systems NAVSTAR and GLONASS',
-    venue: 'Д. Митрополия: ВВВУ „Георги Бенковски“ (печат: София, Военно издателство), 191 с.',
+    venue: 'Д. Митрополия: ВВВУ „Георги Бенковски“ (печат: София, Военно издателство), 190 с.',
     isbn: '954-713-042-0',
     url: 'https://plus.cobiss.net/cobiss/bg/bg/data/cobib/52246280',
     page: 'publications/books/GPS2000',
