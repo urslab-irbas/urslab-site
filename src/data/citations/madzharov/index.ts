@@ -7,6 +7,8 @@
 //   - Complex Control Systems (№ 38, 46, 47, 50) — Д-13, както в справката;
 //   - Годишник на ТУ – Варна 2010 (№ 30) — Д-13, както в НАЦИД;
 //   - без точки и затова невъведени: № 8 (дубликат на № 9), № 15 и № 54 (дисертации);
+//   - изключение (13.12.2026, решение на А. Маджаров): докторската дисертация на S. R. S. de Lima (UFPR, 2005),
+//     цитира № 19 (с. 37 и литературата) — въведена като Д-13 (3 т.), както в документацията на конкурса 2021;
 //   - годината е на цитиращия източник;
 //   - № 51 (eNeuro), № 53 (LNNS, ICICT 2025) и № 56 (ITHET 2026) са въведени с отметка в „[Нови цитирания]“ (16.10.2026)
 //     и са в contrib.json (клон data) — тук не се повтарят (изграждането спира при повторение по DOI).
@@ -109,6 +111,7 @@ const citations: CitedWork[] = [
     no: 19, pub: {}, hidden: { year: 2000, text: `Madzharov, A. N. An algorithm for strapdown inertial navigation system. ${VVVU}, бр. 62, 2000, с. 131–139, ISSN 1310-7682` },
     source: 'SONIX, справка ver05 (14.10.2026)',
     cites: [
+      { year: 2005, ind: '13', text: 'Lima, S. R. S. de. Integração GPS/INS utilizando sensores inerciais baseados em sistemas microeletromecânicos (MEMS). Tese (Doutorado em Ciências Geodésicas). Curitiba: Universidade Federal do Paraná, 2005, 158 p.' },
       { year: 2011, ind: '13', text: GETSOV_2011 },
       { year: 2016, ind: '12', index: 'scopus', doi: '10.1007/978-981-10-0937-2_41', text: 'Wang, R., Zou, D., Pei, L., Liu, P., Xu, C. Velocity Prediction for Multi-rotor UAVs Based on Machine Learning. In: China Satellite Navigation Conference (CSNC) 2016 Proceedings: Volume II, Lecture Notes in Electrical Engineering, vol. 389, Springer, Singapore, 2016' },
     ],
