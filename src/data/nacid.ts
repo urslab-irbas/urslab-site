@@ -1,10 +1,10 @@
 // „Точки НАЦИД“ в „Обобщен отчет“: точките на член на колектива по групите показатели А–Е
-// (Минимални национални изисквания — ППЗРАСРБ; Правилник на БАН, Таблица 1 и 2, Област 5 „Технически науки“,
+// (Минимални национални изисквания – ППЗРАСРБ; Правилник на БАН, Таблица 1 и 2, Област 5 „Технически науки“,
 // към който препращат Вътрешните правила на ИР-БАН, Приложение 4). Показва се като квадратче „Точки НАЦИД“
 // с бутон към таблицата „Изисквания … и точки“ (src/views/Archive.astro).
-// Група „Д“ НЕ се въвежда тук — изчислява се от проверените цитирания в Системата (src/data/citations/<id>/:
+// Група „Д“ НЕ се въвежда тук – изчислява се от проверените цитирания в Системата (src/data/citations/<id>/:
 // въведените на ръка + въведените през формата и с отметка), затова се обновява сама.
-// Групи А, В, Г, Е — по трудовете/дейностите по-долу (точки = формула; n — брой автори).
+// Групи А, В, Г, Е – по трудовете/дейностите по-долу (точки = формула; n – брой автори).
 import type { Lang } from './content';
 
 export interface NacidItem { no?: string; year: string; text: string; n?: number; formula: string; pts: number }
@@ -31,16 +31,16 @@ const madzharov: NacidRecord = {
   member: 'madzharov',
   date: '14.10.2026',
   source: {
-    bg: 'Справка „Цитирания — А. Маджаров (проверена справка)“, ver05 от 14.10.2026 г. (SONIX, НАЦИД), проверена по критериите на НАЦИД на 16.10.2026 г.',
-    en: 'Report “Citations — A. Madzharov (verified)”, ver05 of 14 Oct 2026 (SONIX, NACID), checked against the NACID criteria on 16 Oct 2026.',
+    bg: 'Справка „Цитирания – А. Маджаров (проверена справка)“, ver05 от 14.10.2026 г. (SONIX, НАЦИД), проверена по критериите на НАЦИД на 16.10.2026 г.',
+    en: 'Report “Citations – A. Madzharov (verified)”, ver05 of 14 Oct 2026 (SONIX, NACID), checked against the NACID criteria on 16 Oct 2026.',
   },
   cols: COLS,
   groups: [
-    { key: 'А', label: { bg: 'Показател 1 — дисертационен труд за ОНС „доктор“', en: 'Indicator 1 — PhD dissertation' }, req: [50, 50, 50, 50, 50],
+    { key: 'А', label: { bg: 'Показател 1 – дисертационен труд за ОНС „доктор“', en: 'Indicator 1 – PhD dissertation' }, req: [50, 50, 50, 50, 50],
       items: [{ year: '1991', text: 'Научна степен „кандидат на техническите науки“ (ВАК), приравнена на ОНС „доктор“', formula: '50', pts: 50 }] },
-    { key: 'Б', label: { bg: 'Показател 2 — дисертационен труд за НС „доктор на науките“', en: 'Indicator 2 — DSc dissertation' }, req: [null, 100, null, null, null] },
-    { key: 'В', label: { bg: 'Показател 3 или 4 — хабилитационен труд (монография или публикации в Scopus/WoS)', en: 'Indicator 3 or 4 — habilitation work (monograph or Scopus/WoS papers)' }, req: [null, null, null, 100, 100],
-      note: { bg: 'Показател 4 изисква поне 10 публикации в Scopus/WoS; към 14.10.2026 г. те са 9 — десетата ще бъде всяка от двете глави в EnviroRISKs 2026 (LNNS, Springer) след излизането ѝ.', en: 'Indicator 4 requires at least 10 Scopus/WoS papers; as of 14 Oct 2026 there are 9 — the tenth will be either of the two EnviroRISKs 2026 chapters (LNNS, Springer) once published.' },
+    { key: 'Б', label: { bg: 'Показател 2 – дисертационен труд за НС „доктор на науките“', en: 'Indicator 2 – DSc dissertation' }, req: [null, 100, null, null, null] },
+    { key: 'В', label: { bg: 'Показател 3 или 4 – хабилитационен труд (монография или публикации в Scopus/WoS)', en: 'Indicator 3 or 4 – habilitation work (monograph or Scopus/WoS papers)' }, req: [null, null, null, 100, 100],
+      note: { bg: 'Показател 4 изисква поне 10 публикации в Scopus/WoS; към 14.10.2026 г. те са 9 – десетата ще бъде всяка от двете глави в EnviroRISKs 2026 (LNNS, Springer) след излизането ѝ.', en: 'Indicator 4 requires at least 10 Scopus/WoS papers; as of 14 Oct 2026 there are 9 – the tenth will be either of the two EnviroRISKs 2026 chapters (LNNS, Springer) once published.' },
       items: [
         { no: '38', year: '2024', n: 5, formula: '60/5', pts: share(60, 5), text: 'Dimitrova, Chehlarova, Madzharov, Krastev, Chavdarov. Psychophysics of user acceptance of social cyber-physical systems. Frontiers in Robotics and AI 11 (Scopus, WoS Q2)' },
         { no: '50', year: '2026', n: 3, formula: '60/3', pts: share(60, 3), text: 'Madzharov, Hristozov, Gaidarski. Compensations for Horizontal Inertial Components of INS/GNSS with Flight Altitude. Eng. Proc. 150(1), 70 (Scopus Q3)' },
@@ -52,7 +52,7 @@ const madzharov: NacidRecord = {
         { no: '43', year: '2024', n: 4, formula: '60/4', pts: share(60, 4), text: 'Dimitrova, Chehlarova, Madzharov, Krastev. A Psychophysical View on User Acceptance of Robotic Systems for Social Applications. ITHET 2024, IEEE (Scopus)' },
         { no: '28', year: '2004', n: 3, formula: '60/3', pts: share(60, 3), text: 'Madjarov, Panova, Getsov. Theoretical research of possibilities for gravitation measurements in motion using the INS. 55th IAC, Vancouver (Scopus)' },
       ] },
-    { key: 'Г', label: { bg: 'Сума от показатели 5–11 — публикации', en: 'Sum of indicators 5–11 — publications' }, req: [30, 100, null, 200, 200],
+    { key: 'Г', label: { bg: 'Сума от показатели 5–11 – публикации', en: 'Sum of indicators 5–11 – publications' }, req: [30, 100, null, 200, 200],
       note: { bg: 'Без трудовете № 1–24 (1990–2001, вкл. монографиите „Жироскопи и инерциални навигационни системи“ и NAVSTAR и ГЛОНАСС): по ЗРАСРБ трудовете от предишни процедури („кандидат на науките“, „доцент“ – ВАК, 2001) не се ползват повторно. № 54 „Квантови сензори за навигация и измерване на гравитацията“ (2018) не се брои в група Г; цитирането му остава в група „Д“.', en: 'Works No. 1–24 (1990–2001, incl. the monographs on gyroscopes and on NAVSTAR and GLONASS) are excluded: under the Act, works used in earlier procedures (PhD, Assoc. Prof. – 2001) cannot be reused. No. 54 "Quantum sensors for navigation and gravity measurement" (2018) is not counted in group G; its citation remains in group D.' },
       items: [
         { no: '25', year: '2004', n: 2, formula: '20/2', pts: share(20, 2), text: 'Маджаров, Билидеров. Обучаваща система за особените случаи в полет на самолет L-39. НВУ, 2004, т. 2, с. 230–240' },
@@ -73,13 +73,13 @@ const madzharov: NacidRecord = {
         { no: '48', year: '2025', n: 3, formula: '20/3', pts: share(20, 3), text: 'Hristozov, Stanev, Madzharov. Improvement in U-space development by civil military cooperation… ICMCIS 2025, NATO STO-MP-IST-209' },
         { no: '49', year: '2025', n: 1, formula: '20/1', pts: 20, text: 'Madzharov. The applicability of quantum gyroscopes for navigation. Engineering Sciences LXII(1), pp. 37–44' },
       ] },
-    { key: 'Д', label: { bg: 'Сума от показатели 12–15 — цитирания', en: 'Sum of indicators 12–15 — citations' }, req: [null, 100, null, 50, 100],
+    { key: 'Д', label: { bg: 'Сума от показатели 12–15 – цитирания', en: 'Sum of indicators 12–15 – citations' }, req: [null, 100, null, 50, 100],
       note: { bg: 'Изчислено от проверените цитирания в Системата (въведени на ръка, през формата и с отметка); самоцитиранията (А. Маджаров сред авторите на цитиращия труд) не се включват.', en: 'Computed from the verified citations in the System (entered by hand, through the form and by tick); self-citations (A. Madzharov among the authors of the citing work) are not included.' } },
-    { key: 'Е', label: { bg: 'Сума от показатели 16 до края — проекти, ръководство, учебници и др.', en: 'Sum of indicators 16 onwards — projects, supervision, textbooks etc.' }, req: [null, null, null, null, 150],
-      note: { bg: 'Включва ръководството на двама успешно защитили докторанти (ВВВУ „Г. Бенковски“; А. Маджаров — единствен научен ръководител, 40/n при n = 1).', en: 'Includes the supervision of two successfully defended doctoral students (Georgi Benkovski Higher Air Force School; A. Madzharov sole supervisor, 40/n with n = 1).' },
+    { key: 'Е', label: { bg: 'Сума от показатели 16 до края – проекти, ръководство, учебници и др.', en: 'Sum of indicators 16 onwards – projects, supervision, textbooks etc.' }, req: [null, null, null, null, 150],
+      note: { bg: 'Включва ръководството на двама успешно защитили докторанти (ВВВУ „Г. Бенковски“; А. Маджаров – единствен научен ръководител, 40/n при n = 1).', en: 'Includes the supervision of two successfully defended doctoral students (Georgi Benkovski Higher Air Force School; A. Madzharov sole supervisor, 40/n with n = 1).' },
       items: [
-        { formula: '40/1', n: 1, pts: 40, year: '', text: 'Ръководство на успешно защитил докторант: Стефан Билидеров, ВВВУ „Г. Бенковски“ — единствен научен ръководител (показател 17)' },
-        { formula: '40/1', n: 1, pts: 40, year: '', text: 'Ръководство на успешно защитил докторант: Мартин Камбушев, ВВВУ „Г. Бенковски“ — единствен научен ръководител (показател 17)' },
+        { formula: '40/1', n: 1, pts: 40, year: '', text: 'Ръководство на успешно защитил докторант: Стефан Билидеров, ВВВУ „Г. Бенковски“ – единствен научен ръководител (показател 17)' },
+        { formula: '40/1', n: 1, pts: 40, year: '', text: 'Ръководство на успешно защитил докторант: Мартин Камбушев, ВВВУ „Г. Бенковски“ – единствен научен ръководител (показател 17)' },
         { year: '2013', n: 1, formula: '40/1', pts: 40, text: 'Учебник „Структура и приложение на спътниковите навигационни системи“, НВУ „В. Левски“, 177 с., ISBN 978-954-753-168-0 (показател 23)' },
         { year: '2022–2026', formula: '20', pts: 20, text: 'Ръководство на колектива на ИР-БАН по ННП „Сигурност и отбрана“, МОН, споразумение № Д01-74/19.05.2022 (показател 20)' },
         { year: '2025–2026', formula: '10', pts: 10, text: 'Участие (софтуерен инженер) в проект BG06RDNP001-16.003-0013, ПРСР 2014–2020 (показател 18)' },
@@ -96,7 +96,7 @@ const madzharov: NacidRecord = {
   ],
   notes: [
     { bg: 'Източник на минималните изисквания: Правилник за условията и реда за придобиване на научни степени и за заемане на академични длъжности в БАН (Таблица 1 и 2, Област 5 „Технически науки“), към който препращат Вътрешните правила на ИР-БАН (Приложение 4; изм. 23.11.2018 г.).', en: 'Minimum requirements: BAS regulations on scientific degrees and academic positions (Tables 1 and 2, Area 5 “Technical Sciences”), referred to by the IR-BAS internal rules (Annex 4; amended 23 Nov 2018).' },
-    { bg: 'Точките по показатели 4, 8 и 23 са разделени на n — броя на авторите. Трудовете под печат не са включени.', en: 'Points for indicators 4, 8 and 23 are divided by n, the number of authors. In-press works are not included.' },
+    { bg: 'Точките по показатели 4, 8 и 23 са разделени на n – броя на авторите. Трудовете под печат не са включени.', en: 'Points for indicators 4, 8 and 23 are divided by n, the number of authors. In-press works are not included.' },
   ],
 };
 
