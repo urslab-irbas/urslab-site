@@ -116,8 +116,8 @@ export const books: BookPage[] = [
     tr: 'Structure and Applications for Global Navigation Systems NAVSTAR and GLONASS',
     kind: { bg: 'Монография', en: 'Monograph' },
     kindNote: {
-      bg: 'Монография в съавторство: глави втора (NAVSTAR) и трета (ГЛОНАСС) — А. Н. Маджаров; глава първа — П. Ц. Тодоров.',
-      en: 'Co-authored monograph: chapters two (NAVSTAR) and three (GLONASS) by A. N. Madzharov; chapter one by P. Ts. Todorov.',
+      bg: 'Монография в съавторство: глави втора (NAVSTAR) и трета (ГЛОНАСС), с. 34–175 – А. Н. Маджаров; глава първа, с. 3–33 – П. Ц. Тодоров (разделителен протокол от 11.09.2000 г.).',
+      en: 'Co-authored monograph: chapters two (NAVSTAR) and three (GLONASS), pp. 34–175, by A. N. Madzharov; chapter one, pp. 3–33, by P. Ts. Todorov (authorship statement of 11 September 2000).',
     },
     authorId: 'madzharov',
     authorFull: { bg: 'Анастас Николов Маджаров', en: 'Anastas Nikolov Madzharov' },
