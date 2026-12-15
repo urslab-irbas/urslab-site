@@ -116,8 +116,8 @@ export const books: BookPage[] = [
     tr: 'Structure and Applications for Global Navigation Systems NAVSTAR and GLONASS',
     kind: { bg: 'Монография', en: 'Monograph' },
     kindNote: {
-      bg: 'Монография в съавторство: глави втора (NAVSTAR) и трета (ГЛОНАСС) — А. Н. Маджаров; глава първа — П. Ц. Тодоров.',
-      en: 'Co-authored monograph: chapters two (NAVSTAR) and three (GLONASS) by A. N. Madzharov; chapter one by P. Ts. Todorov.',
+      bg: 'Монография в съавторство: глави втора (NAVSTAR) и трета (ГЛОНАСС), с. 34–175 (142 с., 82 %) – А. Н. Маджаров; глава първа, с. 3–33 (31 с., 18 %) – П. Ц. Тодоров (разделителен протокол от 11.09.2000 г.).',
+      en: 'Co-authored monograph: chapters two (NAVSTAR) and three (GLONASS), pp. 34–175 (142 pp., 82%), by A. N. Madzharov; chapter one, pp. 3–33 (31 pp., 18%), by P. Ts. Todorov (authorship statement of 11 September 2000).',
     },
     authorId: 'madzharov',
     authorFull: { bg: 'Анастас Николов Маджаров', en: 'Anastas Nikolov Madzharov' },
@@ -139,7 +139,6 @@ export const books: BookPage[] = [
     udkSource: { bg: 'по книгата', en: 'as printed in the book' },
     cobissId: '52246280',
     cobissUrl: 'https://plus.cobiss.net/cobiss/bg/bg/data/cobib/52246280',
-    registries: [{ label: { bg: 'Национален регистър на издаваните книги', en: 'National Register of Published Books' }, url: 'http://booksinprint.bg/Publication/Details/7bb58acb-cf7d-4d84-86cd-a6ea6ace1fa4' }],
     reviewers: [
       { bg: 'доц. инж. Борис Тотков Пеловски, д-р', en: 'Assoc. Prof. Eng. Boris Totkov Pelovski, PhD' },
       { bg: 'доц. инж. Венцислав Илиев Иванов, д-р', en: 'Assoc. Prof. Eng. Ventsislav Iliev Ivanov, PhD' },
