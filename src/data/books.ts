@@ -139,7 +139,6 @@ export const books: BookPage[] = [
     udkSource: { bg: 'по книгата', en: 'as printed in the book' },
     cobissId: '52246280',
     cobissUrl: 'https://plus.cobiss.net/cobiss/bg/bg/data/cobib/52246280',
-    registries: [{ label: { bg: 'Национален регистър на издаваните книги', en: 'National Register of Published Books' }, url: 'http://booksinprint.bg/Publication/Details/7bb58acb-cf7d-4d84-86cd-a6ea6ace1fa4' }],
     reviewers: [
       { bg: 'доц. инж. Борис Тотков Пеловски, д-р', en: 'Assoc. Prof. Eng. Boris Totkov Pelovski, PhD' },
       { bg: 'доц. инж. Венцислав Илиев Иванов, д-р', en: 'Assoc. Prof. Eng. Ventsislav Iliev Ivanov, PhD' },
