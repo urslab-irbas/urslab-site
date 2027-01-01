@@ -1293,7 +1293,12 @@
     "doi:10.17770/etr2024vol4.8195|10.15547/pf.2025.025": "2026-12-15",
     "doi:10.3390/info15060315|10.1007/978-981-96-9709-0_11": "2026-12-15",
     "doi:10.3390/info15060315|10.18421/tem154-20": "2026-12-15",
-    "doi:10.1007/978-3-030-96308-8|10.24135/r92zfe86": "2026-12-15"
+    "doi:10.1007/978-3-030-96308-8|10.24135/r92zfe86": "2026-12-15",
+    "doi:10.1007/978-3-031-97992-7_32|10.5281/zenodo.24563271": "2027-01-01",
+    "doi:10.57125/fed.2025.06.25.04|10.58152/apeducjournal.683": "2027-01-01",
+    "doi:10.3390/info15060315|10.5281/zenodo.18428039": "2027-01-01",
+    "doi:10.3390/info15060315|10.1109/icai71882.2026.11821814": "2027-01-01",
+    "doi:10.59957/see.v5.i1.2020.7|10.5281/zenodo.17035411": "2027-01-01"
   },
   "runs": [
     {
@@ -1786,9 +1791,57 @@
       },
       "requests": 1595,
       "seconds": 1369
+    },
+    {
+      "date": "2027-01-01T13:14:31.495Z",
+      "trigger": "месечно",
+      "found": 403,
+      "new": 5,
+      "ready": 19,
+      "form": 7,
+      "doubt": 377,
+      "newWorks": 0,
+      "internal": {
+        "pubs": 16,
+        "withRefs": 5,
+        "hits": 375
+      },
+      "suggested": {
+        "13": 3,
+        "14": 4,
+        "12s": 4,
+        "12w": 7
+      },
+      "lists": [
+        "scopus",
+        "wos",
+        "current contents connect"
+      ],
+      "journalWatch": {
+        "members": 5,
+        "works": 191,
+        "refs": 5,
+        "pdf": 148,
+        "html": 26,
+        "noText": 12,
+        "withNames": 8,
+        "hits": 0,
+        "unfinished": [
+          "Институт по философия и социология – БАН (Philosophical Alternatives)",
+          "Социологически проблеми (ИФС-БАН)",
+          "Институт за изследване на биоразнообразието и екосистемите – БАН (Acta zoologica bulgarica)",
+          "Институт по механика – БАН (Journal of Theoretical and Applied Mechanics)",
+          "Институт по инженерна химия – БАН (Bulgarian Chemical Communications)",
+          "ИКИТ-БАН: Aerospace Research in Bulgaria (journal.space.bas.bg; DOI чрез Pensoft)",
+          "ИКИТ-БАН: сборници Space, Ecology, Safety (SES; без DOI — PDF от архива)"
+        ],
+        "seconds": 482
+      },
+      "requests": 755,
+      "seconds": 1431
     }
   ],
-  "lastRun": "2026-12-15T10:49:27.916Z",
+  "lastRun": "2027-01-01T13:14:31.495Z",
   "rejected": {
     "doi:10.3390/info15060315|10.3390/info15100613": {
       "by": "nedachehlarova",
