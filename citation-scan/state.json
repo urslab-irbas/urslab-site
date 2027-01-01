@@ -1839,9 +1839,50 @@
       },
       "requests": 755,
       "seconds": 1431
+    },
+    {
+      "date": "2027-01-01T16:48:08.794Z",
+      "trigger": "ръчно, @urslab-irbas",
+      "found": 26,
+      "new": 0,
+      "autoRejected": 0,
+      "ready": 19,
+      "form": 7,
+      "doubt": 0,
+      "newWorks": 0,
+      "internal": {
+        "pubs": 16,
+        "withRefs": 5,
+        "hits": 0
+      },
+      "suggested": {
+        "13": 3,
+        "14": 4,
+        "12s": 4,
+        "12w": 7
+      },
+      "lists": [
+        "scopus",
+        "wos",
+        "current contents connect"
+      ],
+      "journalWatch": {
+        "members": 12,
+        "works": 53,
+        "refs": 4,
+        "pdf": 14,
+        "html": 27,
+        "noText": 8,
+        "withNames": 0,
+        "hits": 0,
+        "unfinished": [],
+        "seconds": 150
+      },
+      "requests": 376,
+      "seconds": 976
     }
   ],
-  "lastRun": "2027-01-01T13:14:31.495Z",
+  "lastRun": "2027-01-01T16:48:08.794Z",
   "rejected": {
     "doi:10.3390/info15060315|10.3390/info15100613": {
       "by": "nedachehlarova",
