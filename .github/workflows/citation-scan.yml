@@ -162,18 +162,25 @@ jobs:
         env:
           MEMBER_MAIL: ${{ steps.gate.outputs.memberMail }}
           MAIL_READY: ${{ secrets.MAIL_SERVER != '' }}
+          ONLY_USER: ${{ steps.gate.outputs.users != 'all' && steps.gate.outputs.users || '' }}
         with:
           script: |
             const fs = require('fs');
             const { owner, repo } = context.repo;
             const parts = JSON.parse(fs.readFileSync('scan-report-parts.json', 'utf8'));
             const date = new Date().toISOString().slice(0, 10);
-            // предишните отворени заявки с резултати — затварят се (чакащите кандидати са в новата)
-            const old = await github.paginate(github.rest.issues.listForRepo, { owner, repo, labels: 'търсене-цитирания', state: 'open', per_page: 100 });
+            // по една заявка на потребител (parts: { user, name, body }); предишните отворени заявки с резултати се затварят —
+            // при търсене от бутона на потребител само НЕГОВИТЕ (с <!--scan-user:<id>-->), иначе всички (чакащите кандидати са в новите)
+            const only = process.env.ONLY_USER || '';
+            let old = await github.paginate(github.rest.issues.listForRepo, { owner, repo, labels: 'търсене-цитирания', state: 'open', per_page: 100 });
+            if (only) old = old.filter((o) => (o.body || '').includes(`<!--scan-user:${only}-->`));
             const made = [];
-            for (let i = 0; i < parts.length; i++) {
-              const title = `[Нови цитирания] ${date}${parts.length > 1 ? ` (${i + 1}/${parts.length})` : ''}`;
-              const r = await github.rest.issues.create({ owner, repo, title, body: parts[i], labels: ['търсене-цитирания'] });
+            const per = {}; for (const p of parts) per[p.user] = (per[p.user] || 0) + 1;
+            const idx = {};
+            for (const p of parts) {
+              idx[p.user] = (idx[p.user] || 0) + 1;
+              const title = `[Нови цитирания] ${date} — ${p.name}${per[p.user] > 1 ? ` (${idx[p.user]}/${per[p.user]})` : ''}`;
+              const r = await github.rest.issues.create({ owner, repo, title, body: p.body, labels: ['търсене-цитирания'] });
               made.push(r.data);
             }
             const links = made.map((x) => `#${x.number}`).join(', ');
@@ -183,14 +190,19 @@ jobs:
               await github.rest.issues.update({ owner, repo, issue_number: o.number, state: 'closed', state_reason: 'completed', body: `> ℹ️ Заменена от новото търсене: ${links}. Цитиранията, които още чакат, са там.\n\n${cur}` });
             }
             core.setOutput('url', made[0].html_url);
-            const links2 = made.map((x, i) => `<a href="${x.html_url}">${made.length > 1 ? `част ${i + 1} (#${x.number})` : `заявка #${x.number} в GitHub`}</a>`).join(', ');
-            for (const f of fs.readdirSync('.').filter((f) => /^scan-report.*\.html$/.test(f))) fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('__ISSUES__', links2));
+            // във всяко писмо — връзки към заявката(ите) на неговия потребител; в общото (scan-report.html) — към всички
+            const linkList = (list) => list.map((x, i) => `<a href="${x.html_url}">${list.length > 1 ? `част ${i + 1} (#${x.number})` : `заявка #${x.number} в GitHub`}</a>`).join(', ') || 'няма заявка';
+            const mine = (u) => made.filter((x, i) => parts[i].user === u);
+            for (const f of fs.readdirSync('.').filter((f) => /^scan-report.*\.html$/.test(f))) {
+              const u = f === 'scan-report.html' ? '' : f === 'scan-report-head.html' ? 'madzharov' : f.slice('scan-report-'.length, -'.html'.length);
+              fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('__ISSUES__', linkList(u ? mine(u) : made)));
+            }
             if (context.eventName === 'issues') {
               // без коментар (без писмо): новата заявка с отметките и писмото „нови цитирания“ са достатъчни
               const cur = (await github.rest.issues.get({ owner, repo, issue_number: context.issue.number })).data.body ?? '';
-              await github.rest.issues.update({ owner, repo, issue_number: context.issue.number, state: 'closed', state_reason: 'completed', body: `${cur}\n\n---\n✅ Търсенето завърши — резултатът е в ${links}.${process.env.MAIL_READY === 'true' ? ` Имейл — ${process.env.MEMBER_MAIL === 'yes' ? 'до потребителя (неговата част) и до ръководителя' : 'до ръководителя'}.` : ''}` });
+              await github.rest.issues.update({ owner, repo, issue_number: context.issue.number, state: 'closed', state_reason: 'completed', body: `${cur}\n\n---\n✅ Търсенето завърши — резултатът е в ${links}.${process.env.MAIL_READY === 'true' ? ` Имейл — ${process.env.MEMBER_MAIL === 'yes' ? 'до потребителя' : 'до ръководителя'}.` : ''}` });
             }
-      - name: Имейли (ръководителят — целият резултат; потребителите — своята част)
+      - name: Имейли (всеки потребител — своята част)
         if: steps.scan.outcome == 'success' && env.MAIL_SERVER != '' && steps.report.outcome == 'success'
         env:
           MAIL_PORT: ${{ secrets.MAIL_PORT }}

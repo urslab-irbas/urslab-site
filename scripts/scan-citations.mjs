@@ -362,8 +362,22 @@ const form = shown.filter((x) => x.status === 'form');
 const doubt = shown.filter((x) => x.status === 'doubt');
 const fresh = shown.filter((x) => x.isNew);
 
+// Разпределение по потребители (01.01.2027): всяко цитиране отива в заявката на ЕДИН потребител, на когото се отчита —
+// първия съавтор от колектива, който не е ръководителят; ръководителят получава само цитиранията, които се отчитат само на него.
+// Ръчно търсене от бутона на потребител (SCAN_MAIL_USERS = <id>) → само една заявка — неговата.
+const HEAD_ID = 'madzharov';
+const ONLY = (() => { const u = String(process.env.SCAN_MAIL_USERS || '').trim(); return u && u !== 'all' ? u : ''; })();
+const assignee = (x) => ONLY || x.eligible.find((m) => m !== HEAD_ID) || x.eligible[0] || x.work.owners[0];
+const worksOf = (id) => newWorks.filter((x) => (ONLY ? x.members.includes(id) : (x.members.find((m) => m !== HEAD_ID) || x.members[0]) === id));
+const inReport = (id) => shown.filter((x) => (ONLY ? x.eligible.includes(id) : assignee(x) === id));
+const users = ONLY ? [ONLY] : [...new Set([...shown.map(assignee), ...newWorks.map((x) => x.members.find((m) => m !== HEAD_ID) || x.members[0])])].filter(Boolean);
+if (!users.length) users.push(ONLY || HEAD_ID);
+const MAX = 58000;
+const parts = []; // { user, name, body } — по една (или няколко при над 58 000 знака) заявки на потребител
+function buildReport(user) {
+const shownU = inReport(user), readyU = shownU.filter((x) => x.status === 'ready'), formU = shownU.filter((x) => x.status === 'form'), newWorksU = worksOf(user);
 const chunks = []; // части на текста — при над 60 000 знака заявката се разделя на няколко
-let head = `Автоматично търсене на нови цитирания — ${today}${process.env.TRIGGER ? ` (${process.env.TRIGGER})` : ''}.\n\n`;
+let head = `<!--scan-user:${user}-->\n**Потребител: ${nm(user)}** — тук са само цитиранията, които се отчитат на вас${ONLY ? '' : ' (всяко цитиране е в заявката на един от съавторите)'}.\n\nАвтоматично търсене на нови цитирания — ${today}${process.env.TRIGGER ? ` (${process.env.TRIGGER})` : ''}.\n\n`;
 head += `${listsSummary(lists)}\n\n`;
 head += `Източници: OpenAlex, OpenCitations (COCI), Semantic Scholar; списания на БАН — ${jwStats.members} източника от ${SOURCES.sources.length}, нови статии ${jwStats.works} (литература в Crossref ${jwStats.refs}, PDF ${jwStats.pdf}, HTML ${jwStats.html}, без текст ${jwStats.noText}), намерени цитирания ${jwStats.hits}${jwStats.unfinished.length ? `; продължава при следващото търсене: ${jwStats.unfinished.length} издатели` : ''}; проверка — Crossref. Проверени трудове: ${stats.works} (без DOI: ${stats.worksNoDoi}). ` +
   `Пропуснати: вече въведени — ${stats.skippedKnown}, самоцитирания — ${stats.skippedSelf}, вече решени (потвърдени / отказани) — ${stats.skippedDecided ?? 0}, автоматично отказани (трудът не е в литературата на цитиращия в Crossref или видът не се отчита) — ${stats.autoRejected}. Заявки: ${stats.requests}, време: ${Math.round((Date.now() - t0) / 1000)} s.\n\n`;
@@ -379,36 +393,38 @@ const groups = (list, render) => {
   }
 };
 const meta = (x) => [x.cand.source, x.ev, x.idx && !x.idx.suggest ? x.idx.why : '', x.idx?.other?.length ? `други бази: ${x.idx.other.join(', ')}` : '', x.cand.core && !lists.dbs.has('scopus') ? 'OpenAlex: водещо издание — вероятно Д-12' : '', x.isNew ? '' : `съобщено на ${state.seen[x.key]}`].filter(Boolean).join(' · ') + selfNote(x);
-if (ready.length) {
-  chunks.push(`## ✅ Проверени — потвърдете с една отметка (${ready.length})\n\n`);
-  groups(ready, (x) => `- ${cite(x.cand)}\n  <sub>✔ ${meta(x)}</sub>\n${[...x.options, 'x'].map((o) => box(x, o)).join('\n')}\n\n`);
+if (readyU.length) {
+  chunks.push(`## ✅ Проверени — потвърдете с една отметка (${readyU.length})\n\n`);
+  groups(readyU, (x) => `- ${cite(x.cand)}\n  <sub>✔ ${meta(x)}</sub>\n${[...x.options, 'x'].map((o) => box(x, o)).join('\n')}\n\n`);
 }
-if (form.length) {
-  chunks.push(`## ✍️ За въвеждане през формата (${form.length})\n\nТези не могат да се проверят автоматично — натиснете „Формата“ (данните са попълнени), добавете доказателство (линк или PDF файл) и изберете показателя.\n\n`);
-  groups(form, (x) => `- ${cite(x.cand)}\n  <sub>${x.why}${x.idx?.suggest ? ` · **предложено във формата:** ${OPT[x.idx.suggest].split(' (')[0]} — ${x.idx.why}` : ''} · ${meta(x)}</sub> · [✍️ Формата](${formUrl(x)})\n${box(x, 'x')}\n\n`);
+if (formU.length) {
+  chunks.push(`## ✍️ За въвеждане през формата (${formU.length})\n\nТези не могат да се проверят автоматично — натиснете „Формата“ (данните са попълнени), добавете доказателство (линк или PDF файл) и изберете показателя.\n\n`);
+  groups(formU, (x) => `- ${cite(x.cand)}\n  <sub>${x.why}${x.idx?.suggest ? ` · **предложено във формата:** ${OPT[x.idx.suggest].split(' (')[0]} — ${x.idx.why}` : ''} · ${meta(x)}</sub> · [✍️ Формата](${formUrl(x)})\n${box(x, 'x')}\n\n`);
 }
 if (doubt.length) {
   chunks.push(`## ⚠️ Съмнителни (${doubt.length})\n\nБазите ги посочват като цитирания, но проверката не ги потвърждава. Обикновено — „❌ Откажи“.\n\n`);
   groups(doubt, (x) => `- ${cite(x.cand)}\n  <sub>⚠️ ${x.why} · ${x.cand.source}</sub> · [✍️ Формата](${formUrl(x)})\n${box(x, 'x')}\n\n`);
 }
-if (!shown.length) chunks.push('## Нови цитирания\n\nНяма нови цитирания от последното търсене.\n\n');
-if (newWorks.length) {
-  chunks.push(`## 📄 Трудове на потребителите, които още не са в Системата (${newWorks.length})\n\nНамерени в OpenAlex по ORCID. Въведете ги („+ Въведи“) — след това и техните цитирания ще се търсят.\n\n`);
-  for (const x of newWorks) chunks.push(`- ${cite(x.c)} — ${x.members.map(nm).join(', ')}${x.cited ? `; **цитиран ${x.cited} пъти** (OpenAlex)` : ''} · [+ Въведи](${newPubUrl(x)})\n`);
+if (!shownU.length) chunks.push('## Нови цитирания\n\nНяма нови цитирания от последното търсене.\n\n');
+if (newWorksU.length) {
+  chunks.push(`## 📄 Трудове, които още не са в Системата (${newWorksU.length})\n\nНамерени в OpenAlex по ORCID. Въведете ги („+ Въведи“) — след това и техните цитирания ще се търсят.\n\n`);
+  for (const x of newWorksU) chunks.push(`- ${cite(x.c)} — ${x.members.map(nm).join(', ')}${x.cited ? `; **цитиран ${x.cited} пъти** (OpenAlex)` : ''} · [+ Въведи](${newPubUrl(x)})\n`);
   chunks.push('\n');
 }
-const mention = [...new Set([...shown.flatMap((x) => x.work.owners.map(gh)), ...newWorks.map((x) => gh(x.member))].filter(Boolean))];
+const mention = (shownU.length || newWorksU.length) && gh(user) ? [gh(user)] : [];
 let tail = '';
 if (mention.length) tail += `\n${mention.map((g) => '@' + g).join(' ')} — моля, прегледайте.\n`;
 if (stats.failed || timeUp()) tail += `\n> ⚠️ ${timeUp() ? 'Търсенето спря при ограничението за време — останалите трудове ще се проверят следващия път. ' : ''}${stats.failed ? `Неуспешни заявки: ${stats.failed}.` : ''}\n`;
 // Разделяне на части (GitHub приема до 65 536 знака в заявка)
-const MAX = 58000;
-const parts = [''];
+const mine = [''];
 for (const ch of chunks) {
-  if (parts[parts.length - 1].length + ch.length > MAX) parts.push(`(продължение)\n\n`);
-  parts[parts.length - 1] += ch;
+  if (mine[mine.length - 1].length + ch.length > MAX) mine.push(`<!--scan-user:${user}-->\n(продължение)\n\n`);
+  mine[mine.length - 1] += ch;
 }
-parts[parts.length - 1] += tail;
+mine[mine.length - 1] += tail;
+for (const body of mine) parts.push({ user, name: nm(user), body });
+}
+for (const u of users) buildReport(u);
 
 // Имейл (HTML): кратко + връзка към заявката (__ISSUES__ се заменя в workflow с връзките).
 // Ръководителят получава всичко; всеки потребител — само своята част (цитиранията, които се отчитат на него, и неговите
@@ -417,8 +433,9 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&
 const htmlList = (list) => list.map((x) => `<li>${esc(cite(x.cand).replace(/\*/g, ''))}<br><small>Труд: ${esc(workLine(x.work))} · отчита се на: ${esc(x.eligible.map(nm).join(', '))}${x.why ? ` · ${esc(x.why)}` : ''}</small></li>`).join('');
 const FOOT = `<p><small>Писмото е изпратено автоматично от Системата на ${esc(SITE)}. Търсенето е веднъж месечно и с бутона „Търси нови цитирания“ в „Обобщен отчет“. Ръководителят получава целия резултат, всеки потребител — само своята част.</small></p></div>`;
 function mailHtml(member) {
-  const mine = (list) => member ? list.filter((x) => x.eligible.includes(member)) : list;
-  const r = mine(ready), f = mine(form), d = mine(doubt), nw = member ? newWorks.filter((x) => x.members.includes(member)) : newWorks;
+  // същото разпределение като в заявките: писмото на потребителя съдържа точно това, което е в неговата заявка
+  const mine = (list) => member ? list.filter((x) => inReport(member).includes(x)) : list;
+  const r = mine(ready), f = mine(form), d = mine(doubt), nw = member ? worksOf(member) : newWorks;
   const n = r.length + f.length + d.length;
   let h = `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5"><h2>URSlab — нови цитирания (${today})${member ? ` — ${esc(nm(member))}` : ''}</h2>`;
   if (member) h += `<p>Цитирания на ваши трудове: <b>${n}</b> — готови за потвърждаване с отметка: <b>${r.length}</b>; за формата: ${f.length}; съмнителни: ${d.length}. Ваши трудове, които още не са в Системата: ${nw.length}.</p>`;
@@ -447,32 +464,35 @@ state.lastRun = now.toISOString();
 state.runs = [...(state.runs ?? []), { date: now.toISOString(), trigger: process.env.TRIGGER ?? '', found: shown.length, new: fresh.length, autoRejected: stats.autoRejected, ready: ready.length, form: form.length, doubt: doubt.length, newWorks: newWorks.length, internal: stats.internal, suggested: Object.fromEntries(['12s', '12w', '13', '14'].map((o) => [o, ready.filter((x) => x.idx?.suggest === o).length])), lists: [...lists.dbs.keys()], journalWatch: jwStats, requests: stats.requests, seconds: Math.round((Date.now() - t0) / 1000) }].slice(-24);
 mkdirSync(STATE.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
-writeFileSync('scan-report.md', parts.join('\n\n---\n\n'));
+writeFileSync('scan-report.md', parts.map((p) => p.body).join('\n\n---\n\n'));
 writeFileSync('scan-report-parts.json', JSON.stringify(parts));
 writeFileSync('scan-report.html', html);
 // Получатели (писмата се пращат от scripts/send-mails.py):
 //   SCAN_MAIL_TO    — еднократно (ред „Имейл: …“ на ръководителя / mail_to): целият резултат само до тези адреси;
 //   SCAN_MAIL_USERS — 'all' (месечното търсене): всеки потребител със своя част (само ако в нея има нещо);
 //                     '<id>' (бутонът в „Обобщен отчет“ на потребителя): неговата част (и когато е празна); '' — никой;
-//   ръководителят получава целия резултат (при месечното търсене — само ако има резултат).
+//   ръководителят (от 01.01.2027) получава само своята част, както в заявките; при търсене от бутона на друг потребител — нищо.
 // Имейл на потребителя: поле email в профила или тайната MEMBER_EMAILS („id=адрес; id=адрес“).
 const extraMail = Object.fromEntries(String(process.env.MEMBER_EMAILS || '').split(/[;\n]+/).map((x) => x.split('=').map((y) => y.trim())).filter((x) => x[0] && /@/.test(x[1] || '')));
 const mailOf = (id) => team.find((t) => t.id === id)?.email || extraMail[id] || '';
 const headMail = team.find((t) => t.id === 'madzharov')?.email || MAILTO;
 const total = shown.length + newWorks.length;
 const once = String(process.env.SCAN_MAIL_TO || '').trim();
-const users = String(process.env.SCAN_MAIL_USERS || '').trim();
+const mailUsers = String(process.env.SCAN_MAIL_USERS || '').trim();
 const mails = [];
 const subj = (n, r) => `URSlab: нови цитирания (${n}; за потвърждаване с отметка: ${r})`;
 if (once) mails.push({ to: once.split(/[,;\s]+/).filter(Boolean), subject: subj(fresh.length, ready.length), file: 'scan-report.html' });
 else {
-  if (total || users !== 'all') mails.push({ to: [headMail], subject: subj(fresh.length, ready.length), file: 'scan-report.html' });
-  const ids = users === 'all' ? team.map((t) => t.id) : users ? [users] : [];
+  // ръководителят — само неговата част (01.01.2027); при търсене от бутона на друг потребител — нищо
+  const hm = mailHtml(HEAD_ID);
+  writeFileSync('scan-report-head.html', hm.html);
+  if (mailUsers === 'all' ? (hm.n || hm.works) : (!mailUsers || mailUsers === HEAD_ID)) mails.push({ to: [headMail], subject: hm.n ? subj(hm.n, hm.ready) : 'URSlab: търсене на цитирания — няма нови за вашите трудове', file: 'scan-report-head.html', user: HEAD_ID });
+  const ids = mailUsers === 'all' ? team.map((t) => t.id) : mailUsers ? [mailUsers] : [];
   for (const id of ids) {
     const to = mailOf(id);
-    if (!to || to === headMail) continue; // ръководителят вече има целия резултат
+    if (!to || to === headMail || id === HEAD_ID) continue; // писмото на ръководителя е по-горе
     const m = mailHtml(id);
-    if (!m.n && !m.works && users === 'all') continue; // месечното търсене: писмо само ако има нещо за потребителя
+    if (!m.n && !m.works && mailUsers === 'all') continue; // месечното търсене: писмо само ако има нещо за потребителя
     writeFileSync(`scan-report-${id}.html`, m.html);
     mails.push({ to: [to], subject: m.n ? subj(m.n, m.ready) : 'URSlab: търсене на цитирания — няма нови за вашите трудове', file: `scan-report-${id}.html`, user: id });
   }
@@ -481,4 +501,4 @@ writeFileSync('scan-mails.json', JSON.stringify(mails, null, 1));
 const emails = [...new Set(mails.flatMap((m) => m.to))];
 const personal = mails.filter((m) => m.user).map((m) => m.user);
 writeFileSync('scan-result.json', JSON.stringify({ found: shown.length, fresh: fresh.length, ready: ready.length, form: form.length, doubt: doubt.length, newWorks: newWorks.length, parts: parts.length, emails, personal, stats }, null, 2));
-console.log(parts.join('\n\n---\n\n'));
+console.log(parts.map((p) => p.body).join('\n\n---\n\n'));
