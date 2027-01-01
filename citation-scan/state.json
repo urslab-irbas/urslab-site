@@ -1869,7 +1869,27 @@
       "scan": 187
     },
     "doi:10.3389/frobt.2024.1414853|10.1007/978-981-96-9709-0": true,
-    "doi:10.3390/info15060315|10.1007/978-981-96-9709-0": true
+    "doi:10.3390/info15060315|10.1007/978-981-96-9709-0": true,
+    "t:algoritamzasavmestnaobrabotkanasignaliteotgpspriemnikiaerometrichendatchikzaviso|10.1109/ithet69978.2026.11585097": {
+      "by": "urslab-irbas",
+      "date": "2027-01-01T15:53:14.774Z",
+      "scan": 337
+    },
+    "isbn:9547130528|10.1109/ithet69978.2026.11585097": {
+      "by": "urslab-irbas",
+      "date": "2027-01-01T15:53:14.774Z",
+      "scan": 337
+    },
+    "isbn:9547130463|10.1109/ithet69978.2026.11585097": {
+      "by": "urslab-irbas",
+      "date": "2027-01-01T15:53:14.774Z",
+      "scan": 337
+    },
+    "isbn:9547130420|10.1109/ithet69978.2026.11585097": {
+      "by": "urslab-irbas",
+      "date": "2027-01-01T15:53:14.774Z",
+      "scan": 337
+    }
   },
   "confirmed": {
     "doi:10.3389/frobt.2024.1414853|10.1523/eneuro.0390-24.2025": {
