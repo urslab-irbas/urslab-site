@@ -122,6 +122,12 @@ const ISSN_TYPES = ['issn', 'eissn'];
  * Проверява записа (след normalize). Връща { errors: [{field, code, detail}], verified: [...текст за дневника], nrsId?, nrsTitle? }.
  * Грешки: notfound (идентификаторът не е в регистрите), doititle (DOI е на друга публикация), unavailable (регистърът не отговаря).
  */
+/** НРС без да спира проверката: ако регистърът не отговаря → { down: true } (проверката продължава с другите регистри) */
+async function nrsSafe(num, out) {
+  try { return await nrsByNumber(num); }
+  catch (err) { out.nrsDown = true; if (!out.verified.some((v) => v.startsWith('НАЦИД НРС не отговаря'))) out.verified.push(`НАЦИД НРС не отговаря (${err.message}) — проверено по другите регистри`); return { down: true }; }
+}
+
 export async function verifyEntry(e) {
   const out = { errors: [], verified: [] };
   const fail = (field, code, detail = '') => out.errors.push({ field, code, detail });
@@ -135,7 +141,7 @@ export async function verifyEntry(e) {
       else {
         out.verified.push(`DOI ${e.doi} — ${d.source}${d.title ? `: „${d.title}“` : ''}`);
         out.doiIds = new Set([...d.issn, ...d.isbn].map(digits));
-        for (const n of [...d.issn, ...d.isbn]) { const x = await nrsByNumber(n); if (x) { setNrs(x); break; } }
+        for (const n of [...d.issn, ...d.isbn]) { const x = await nrsSafe(n, out); if (x?.down) break; if (x) { setNrs(x); break; } }
       }
     }
     // 2) ISSN / ISBN — номерът трябва да е в регистър И да е на същото издание (обща значима дума в името)
@@ -150,8 +156,9 @@ export async function verifyEntry(e) {
         if (venueMatch(reg.title, reg.match ?? '', entered)) { out.verified.push(`${label} ${id} — ${src}: „${reg.title}“`); return true; }
         fail('idValue', 'idmismatch', `${label} ${id} → ${src}: „${reg.title || '—'}“`); return false;
       };
-      const n = await nrsByNumber(id);
-      if (n) { if (check(`НАЦИД НРС, ID ${n.id}`, n)) setNrs(n); }
+      const n0 = await nrsSafe(id, out); const n = n0?.down ? null : n0;
+      if (!n && out.doiIds?.has(digits(id))) out.verified.push(`${label} ${id} — в метаданните на проверения DOI`);
+      else if (n) { if (check(`НАЦИД НРС, ID ${n.id}`, n)) setNrs(n); }
       else if (isIssn) {
         const p = await issnPortal(id);
         if (!p.found) fail('idValue', 'notfound', `${label} ${id}`);
