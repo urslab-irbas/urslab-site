@@ -16,6 +16,8 @@
 //   - всяко намерено цитиране с DOI се проверява предварително както при потвърждаване (Crossref: данни и литература;
 //     правилата на Системата и на НАЦИД); готовите се потвърждават с ЕДНА отметка в заявката (показател или „Откажи“) —
 //     .github/workflows/citation-confirm.yml ги въвежда без формата; останалите — през формата (?scan=<id>) или „Откажи“;
+//   - съмнителните (DOI в Crossref, но трудът не е в литературата му; вид, който НАЦИД не отчита) НЕ се показват — записват се
+//     в state.rejected с by: 'auto' и не се предлагат повече (истинско цитиране се въвежда през формата с PDF файл);
 //   - отказаните (state.rejected) не се предлагат повече; потвърдените (state.confirmed) се пропускат до въвеждането им;
 //   - вече съобщени кандидати се показват отново (с дата на съобщаване) до 3 месеца; предишната заявка се затваря;
 //   - времето е ограничено (TIME_LIMIT, VERIFY_LIMIT) и заявките са с пауза — без натоварване на базите.
@@ -257,7 +259,7 @@ stats.found = candidates.length;
 const now = new Date();
 const today = now.toISOString().slice(0, 10);
 const id8 = (k) => createHash('sha1').update(k).digest('hex').slice(0, 8);
-const shown = candidates.filter((x) => x.isNew || (now - Date.parse(state.seen[x.key])) / 864e5 <= KEEP_DAYS);
+let shown = candidates.filter((x) => x.isNew || (now - Date.parse(state.seen[x.key])) / 864e5 <= KEEP_DAYS);
 const BOOKISH = ['proceedings-article', 'book-chapter', 'book', 'monograph', 'edited-book', 'reference-book', 'book-part', 'book-section', 'book-set', 'proceedings'];
 const NOT_COUNTED = { 'posted-content': 'предпечат (preprint)', dataset: 'набор от данни', 'peer-review': 'рецензия в платформа', dissertation: 'дисертация', report: 'доклад / отчет' };
 const tv = Date.now();
@@ -327,6 +329,18 @@ for (const x of shown) {
   x.status = 'ready';
 }
 
+// Съмнителните (DOI в Crossref, но трудът НЕ е в публикуваната литература на цитиращия, или вид, който НАЦИД не отчита)
+// не се показват: записват се като автоматично отказани (state.rejected, by: 'auto') и не се предлагат повече.
+// Ако все пак е цитиране — въвежда се през формата с PDF файл.
+stats.autoRejected = 0;
+const autoList = [];
+for (const x of shown.filter((x) => x.status === 'doubt')) {
+  state.rejected[x.key] = { by: 'auto', date: today, why: x.why };
+  autoList.push(`${x.work.key} ← ${x.cand.doi || x.cand.title} — ${x.why}`);
+  stats.autoRejected++;
+}
+shown = shown.filter((x) => x.status !== 'doubt');
+
 // ---------------- Отчет ----------------
 const nm = (id) => team.find((t) => t.id === id)?.name ?? id;
 const gh = (id) => team.find((t) => t.id === id)?.github;
@@ -352,7 +366,7 @@ const chunks = []; // части на текста — при над 60 000 зн
 let head = `Автоматично търсене на нови цитирания — ${today}${process.env.TRIGGER ? ` (${process.env.TRIGGER})` : ''}.\n\n`;
 head += `${listsSummary(lists)}\n\n`;
 head += `Източници: OpenAlex, OpenCitations (COCI), Semantic Scholar; списания на БАН — ${jwStats.members} източника от ${SOURCES.sources.length}, нови статии ${jwStats.works} (литература в Crossref ${jwStats.refs}, PDF ${jwStats.pdf}, HTML ${jwStats.html}, без текст ${jwStats.noText}), намерени цитирания ${jwStats.hits}${jwStats.unfinished.length ? `; продължава при следващото търсене: ${jwStats.unfinished.length} издатели` : ''}; проверка — Crossref. Проверени трудове: ${stats.works} (без DOI: ${stats.worksNoDoi}). ` +
-  `Пропуснати: вече въведени — ${stats.skippedKnown}, самоцитирания — ${stats.skippedSelf}, вече решени (потвърдени / отказани) — ${stats.skippedDecided ?? 0}. Заявки: ${stats.requests}, време: ${Math.round((Date.now() - t0) / 1000)} s.\n\n`;
+  `Пропуснати: вече въведени — ${stats.skippedKnown}, самоцитирания — ${stats.skippedSelf}, вече решени (потвърдени / отказани) — ${stats.skippedDecided ?? 0}, автоматично отказани (трудът не е в литературата на цитиращия в Crossref или видът не се отчита) — ${stats.autoRejected}. Заявки: ${stats.requests}, време: ${Math.round((Date.now() - t0) / 1000)} s.\n\n`;
 head += `> **Как се потвърждава:** под всяко цитиране отметнете **една** отметка — показателя (Д-12, ако цитиращият труд е в Scopus или Web of Science; иначе Д-13 / Д-14) или „❌ Откажи“. Ако Системата е определила показателя по списъците, той е първи и е отбелязан „← предложено“ с основанието; другите отметки са за поправка. ` +
   `Системата проверява и въвежда цитирането сама (без формата) — на всички съавтори от колектива, без тези, за които е самоцитиране — и след минута-две пише резултата на мястото на отметките. ` +
   `Отметки слагат съавторите на цитирания труд с GitHub акаунт и ръководителят.\n\n`;
@@ -430,7 +444,7 @@ for (const x of shown) state.seen[x.key] ??= today;
 for (const [k, d] of Object.entries(state.seen)) if ((now - Date.parse(d)) / 864e5 > KEEP_DAYS * 2) delete state.seen[k];
 for (const [k, v] of Object.entries(state.confirmed)) if ((now - Date.parse(v.date)) / 864e5 > 31) delete state.confirmed[k];
 state.lastRun = now.toISOString();
-state.runs = [...(state.runs ?? []), { date: now.toISOString(), trigger: process.env.TRIGGER ?? '', found: shown.length, new: fresh.length, ready: ready.length, form: form.length, doubt: doubt.length, newWorks: newWorks.length, internal: stats.internal, suggested: Object.fromEntries(['12s', '12w', '13', '14'].map((o) => [o, ready.filter((x) => x.idx?.suggest === o).length])), lists: [...lists.dbs.keys()], journalWatch: jwStats, requests: stats.requests, seconds: Math.round((Date.now() - t0) / 1000) }].slice(-24);
+state.runs = [...(state.runs ?? []), { date: now.toISOString(), trigger: process.env.TRIGGER ?? '', found: shown.length, new: fresh.length, autoRejected: stats.autoRejected, ready: ready.length, form: form.length, doubt: doubt.length, newWorks: newWorks.length, internal: stats.internal, suggested: Object.fromEntries(['12s', '12w', '13', '14'].map((o) => [o, ready.filter((x) => x.idx?.suggest === o).length])), lists: [...lists.dbs.keys()], journalWatch: jwStats, requests: stats.requests, seconds: Math.round((Date.now() - t0) / 1000) }].slice(-24);
 mkdirSync(STATE.split('/').slice(0, -1).join('/') || '.', { recursive: true });
 writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
 writeFileSync('scan-report.md', parts.join('\n\n---\n\n'));
