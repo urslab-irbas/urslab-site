@@ -223,5 +223,37 @@
       "Индексиране по списъците: сборник / книга (ISSN 2155-7209), в Scopus е за 1992, 1995–2025, но не и за 2026 и WoS",
       "⚠️ По списъците показателят е Д-13, а е избран Д-12 — проверете (поправка: „Върни“ и нова заявка)"
     ]
+  },
+  {
+    "member": "madzharov",
+    "cited": "doi:10.3390/engproc2026150053",
+    "ind": "14",
+    "year": 2026,
+    "authors": "Nevliudov, I., Yevsieiev, V., Chala, O., & Horovyi, K.",
+    "title": "Development of a multilevel architecture for a virtual verification system of F&K Delvotec 6400 wire bonding programs",
+    "peer": true,
+    "src": "url",
+    "idType": "eissn",
+    "issn": "3083-7650",
+    "venue": "Management Information System and Devices [Автоматизовані системи управління та прилади автоматики]",
+    "volume": "4",
+    "issue": "191",
+    "pages": "131–145",
+    "url": "https://asu-pa.nure.ua/article/download/386630/367167",
+    "where": "[25]",
+    "doi": "10.30837/0135-1710.2026.191.131",
+    "evidence": "линк: DOI 10.3390/engproc2026150053 на цитирания труд",
+    "text": "Nevliudov, I., Yevsieiev, V., Chala, O., & Horovyi, K. Development of a multilevel architecture for a virtual verification system of F&K Delvotec 6400 wire bonding programs. Management Information System and Devices [Автоматизовані системи управління та прилади автоматики], 4(191), pp. 131–145, 2026 eISSN 3083-7650",
+    "by": "urslab-irbas",
+    "ghIssue": 331,
+    "evidenceUrl": "https://asu-pa.nure.ua/article/download/386630/367167",
+    "verified": [
+      "Доказателство — линк: DOI 10.3390/engproc2026150053 на цитирания труд",
+      "DOI 10.30837/0135-1710.2026.191.131 — Crossref: „DEVELOPMENT OF A MULTILEVEL ARCHITECTURE FOR A VIRTUAL VERIFICATION SYSTEM OF F&amp;K DELVOTEC 6400 WIRE BONDING PROGRAMS“",
+      "НАЦИД НРС не отговаря (nrs.nacid.bg: fetch failed) — проверено по другите регистри",
+      "eISSN 3083-7650 — ISSN Portal (Confirmed record): „Avtomatizovanì sistemi upravlìnnâ ta priladi avtomatiki“",
+      "Научно рецензиране — потвърдено от потребителя",
+      "Индексиране по списъците: списание ISSN 3083-7650, не е в Scopus и WoS"
+    ]
   }
 ]
